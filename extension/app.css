@@ -114,8 +114,16 @@ button:disabled {
   font-size: 0.82rem;
 }
 
+.output {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
 #preview {
-  margin: 0.75rem 0 0;
+  flex: 1;
+  margin: 0;
   padding: 0.7rem;
   min-height: 2.5rem;
   border-radius: 6px;
@@ -123,4 +131,9 @@ button:disabled {
   border: 1px solid #e2dbd1;
   white-space: pre-wrap;
   font: 13px/1.4 ui-monospace, monospace;
+}
+
+#copy {
+  margin-top: 0;
+  white-space: nowrap;
 }
