@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "MTG Token Quantities",
+  "version": "1.0.0",
+  "description": "Find the tokens a deck creates, set a quantity for each, and copy a print list.",
+  "action": {
+    "default_title": "MTG Token Quantities"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": ["https://api.scryfall.com/*"]
+}
