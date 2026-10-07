@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MTG Token Quantities</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Token quantities</h1>
+      <p class="lede">
+        Paste a decklist. Each token those cards create starts at 1. Copy the list into a proxy printer.
+      </p>
+      <label for="decklist">Decklist</label>
+      <textarea id="decklist" spellcheck="false" placeholder="1x Sol Ring"></textarea>
+      <button id="find" type="button">Find tokens</button>
+      <p id="status" role="status"></p>
+      <ul id="tokens"></ul>
+      <div class="output">
+        <pre id="preview"></pre>
+        <button id="copy" type="button" disabled>Copy to clipboard</button>
+      </div>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
