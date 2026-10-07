@@ -29,4 +29,4 @@ Paste a list in any of these shapes:
 1 An Offer You Can't Refuse (SNC) 51
 ```
 
-Find tokens, set quantities with − / + or the number field, then Copy list and paste it into the printer.
+Find tokens, set quantities with − / + or the number field, then Copy to clipboard and paste it into the printer.

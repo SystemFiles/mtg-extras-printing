@@ -30,12 +30,8 @@ findButton.addEventListener("click", async () => {
 
 copyButton.addEventListener("click", async () => {
   const text = formatTokenList(tokens);
-  try {
-    await navigator.clipboard.writeText(text);
-    status.textContent = "Copied.";
-  } catch {
-    status.textContent = "Clipboard blocked. Copy the list below.";
-  }
+  const copied = await writeClipboard(text);
+  status.textContent = copied ? "Copied to clipboard." : "Clipboard blocked. Select the list and copy it.";
 });
 
 function render(notFound) {
@@ -117,6 +113,26 @@ function setTokenQuantity(name, quantity, input, rewrite) {
     input.value = String(updated.quantity);
   }
   refreshPreview();
+}
+
+async function writeClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = text;
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    field.remove();
+    return copied;
+  }
 }
 
 function refreshPreview() {

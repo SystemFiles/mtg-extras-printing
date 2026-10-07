@@ -67,8 +67,8 @@ test("loaded extension adjusts token quantities and copies the print list", { sk
     await page.locator("li[data-token='Map']").getByRole("button", { name: "Decrease Map" }).click();
 
     assert.equal(await page.locator("#preview").textContent(), ADJUSTED_LIST);
-    await page.locator("#copy").click();
-    await page.locator("#status", { hasText: "Copied." }).waitFor();
+    await page.getByRole("button", { name: "Copy to clipboard" }).click();
+    await page.locator("#status", { hasText: "Copied to clipboard." }).waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), ADJUSTED_LIST);
 
     await page.screenshot({ path: "/tmp/mtg-token-quantities.png", fullPage: true });

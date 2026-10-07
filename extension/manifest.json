@@ -9,5 +9,6 @@
   "background": {
     "service_worker": "background.js"
   },
+  "permissions": ["clipboardWrite"],
   "host_permissions": ["https://api.scryfall.com/*"]
 }
